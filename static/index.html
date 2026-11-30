@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuMind AI — Documents, understood.</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="logo">D<span>✦</span></span><span>DocuMind<span class="accent"> AI</span><small>DOCUMENT WORKSPACE</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <div class="nav-item active"><span>◈</span> Document assistant</div>
+  <div class="side-label documents-label">YOUR DOCUMENT</div>
+  <div id="document-card" class="document-card" hidden>
+    <div class="document-icon">PDF</div><div class="file-info"><strong id="file-name"></strong><small id="file-meta"></small></div>
+    <button id="remove" title="Remove document" aria-label="Remove document">×</button>
+  </div>
+  <label class="upload" id="dropzone" tabindex="0"><input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    <span class="upload-icon">↥</span><strong>Upload a PDF</strong><small>Drop a file or click to browse</small><small class="limit">Up to 12 MB · 150 pages</small>
+  </label>
+  <button id="demo" class="demo">✦ &nbsp; Try a sample document</button>
+  <div class="side-footer"><span class="status-dot"></span> Local-first workspace <small>Files are kept in temporary memory.</small></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="eyebrow">WORKSPACE / ASSISTANT</span><h1>Document assistant</h1></div><span class="pill"><span class="status-dot"></span> <span id="engine-label">Evidence mode</span></span></header>
+<div class="content">
+  <section class="hero"><div class="hero-copy"><span class="eyebrow accent">YOUR KNOWLEDGE, UNLOCKED</span><h2>Documents,<br>understood.</h2><p>Ask questions, find relevant passages, and explore your documents with traceable page references.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="art-paper p1"></div><div class="art-paper p2"><span></span><span></span><span></span><b>✦</b></div></div></section>
+  <div class="chat-head"><div><h2>Conversation</h2><p id="chat-caption">Upload a document to get started.</p></div><label id="mode-control" hidden>Engine <select id="mode"><option value="evidence">Evidence search</option><option value="local-ai">Local AI</option></select></label></div>
+  <section id="messages" class="messages" aria-live="polite"><div class="empty" id="empty"><span class="empty-logo">✦</span><h3>What would you like to know?</h3><p>Start with a PDF or try our fictional project brief.</p><div class="suggestions"><button data-q="What is the project budget?">Find key figures <span>↗</span></button><button data-q="When does the pilot begin?">Explore deadlines <span>↗</span></button><button data-q="What is the technical architecture?">Understand details <span>↗</span></button></div></div></section>
+  <div id="notice" class="notice" role="status"></div>
+  <form id="ask-form" class="composer"><label for="question" class="sr-only">Ask about your document</label><input id="question" placeholder="Ask a question about your document…" maxlength="800" disabled autocomplete="off"><button type="submit" id="send" disabled aria-label="Send question">↑</button></form>
+  <p class="disclaimer">Evidence search returns matching excerpts. Local AI can make mistakes — always verify sources.</p>
+</div>
+</main>
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
